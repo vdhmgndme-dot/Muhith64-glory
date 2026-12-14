@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FIRE JISAN — Admin Panel</title>
+<title>MUHITH GLORY — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -229,6 +229,18 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
   .stat-box{padding:10px}.stat-box .val{font-size:19px}
   .card-body{padding:12px}.login-card{padding:26px 20px}
 }
+
+/* MUHITH GLORY UI refresh: presentation-only overrides. API and action handlers remain unchanged. */
+:root{--mg-bg:#090b10;--mg-surface:#111620;--mg-surface-2:#171d29;--mg-line:rgba(148,163,184,.16);--mg-text:#f4f7fb;--mg-muted:#94a3b8;--mg-cyan:#55d6d0;--mg-violet:#9b8cff}
+html,body{background:radial-gradient(circle at 8% 0%,rgba(85,214,208,.11),transparent 32%),radial-gradient(circle at 92% 12%,rgba(155,140,255,.13),transparent 35%),linear-gradient(145deg,#080a0f,#101620 55%,#080a0f)!important;color:var(--mg-text)}
+body:before{opacity:.18}.shell{max-width:1180px!important}.topbar,.stat-box,.card,.login-card{background:linear-gradient(145deg,rgba(24,31,43,.94),rgba(12,16,23,.97))!important;border-color:var(--mg-line)!important;box-shadow:0 18px 42px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.05)!important}.topbar{border-radius:20px!important}.tb-name,.lg-title,.card-title,.user-name{color:var(--mg-text)!important}.tb-sub,.intro-copy,.user-meta,.empty,.field label{color:var(--mg-muted)!important}.tb-name span,.intro-kicker{color:var(--mg-cyan)!important}.tb-ic,.lg-ic,.card-ic{background:linear-gradient(135deg,rgba(85,214,208,.18),rgba(155,140,255,.16))!important;color:var(--mg-cyan)!important;border:1px solid rgba(85,214,208,.18)}
+.admin-nav{background:rgba(13,18,27,.88)!important;border-color:var(--mg-line)!important}.admin-nav a{color:#b8c4d2!important;border-radius:11px!important;min-height:42px}.admin-nav a:hover,.admin-nav a.active{background:linear-gradient(100deg,rgba(85,214,208,.17),rgba(155,140,255,.18))!important;color:#fff!important;box-shadow:inset 3px 0 var(--mg-cyan),0 0 20px rgba(85,214,208,.06)!important}.admin-nav i{color:var(--mg-cyan)!important}
+.stat-box{min-height:106px!important;border-radius:17px!important}.stat-box .lbl{color:var(--mg-muted)!important}.stat-box .val{background:linear-gradient(100deg,#fff,var(--mg-cyan),var(--mg-violet));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.card{border-radius:19px!important}.card-head{border-color:var(--mg-line)!important}.info{background:rgba(85,214,208,.07)!important;border-color:rgba(85,214,208,.18)!important;color:#cbd6e2!important}.info i{color:var(--mg-cyan)!important}.field input,.field textarea,.field select,.admin-search{background:rgba(6,9,14,.72)!important;border-color:var(--mg-line)!important;color:var(--mg-text)!important;border-radius:12px!important;min-height:44px!important}.field input:focus,.field textarea:focus,.field select:focus,.admin-search:focus{border-color:var(--mg-cyan)!important;box-shadow:0 0 0 3px rgba(85,214,208,.12)!important}
+button,.btn,.copy,.password-toggle{min-height:42px;border-radius:11px!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important}button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible{outline:2px solid var(--mg-cyan);outline-offset:2px}.btn-gold,.lg-btn{background:linear-gradient(110deg,var(--mg-cyan),#78e6c5 44%,var(--mg-violet))!important;color:#071014!important;border:0!important;box-shadow:0 10px 28px rgba(85,214,208,.2)!important}.btn-violet,.btn-danger,.btn,.copy,.password-toggle{background:rgba(255,255,255,.055)!important;color:#dbe5ef!important;border:1px solid var(--mg-line)!important}.btn-danger{color:#ff9b9b!important}
+.row{background:linear-gradient(110deg,rgba(24,31,43,.85),rgba(10,14,20,.95))!important;border-color:var(--mg-line)!important;border-radius:13px!important}.row:hover{background:rgba(85,214,208,.07)!important;border-color:rgba(85,214,208,.3)!important}.row-code,.user-cred{color:var(--mg-cyan)!important}.scroll{scrollbar-color:rgba(85,214,208,.35) transparent}
+@media(max-width:760px){.shell{padding:12px 12px calc(36px + env(safe-area-inset-bottom))!important}.topbar{padding:11px 12px!important}.admin-intro{gap:12px!important}.intro-title{font-size:clamp(22px,7vw,30px)!important}.admin-tools{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}.admin-search,.admin-tools>.btn{width:100%!important;min-height:46px!important}.admin-nav{padding:6px!important}.admin-nav a{min-height:44px!important}.stat-box{min-height:92px!important}.card{border-radius:17px!important}.card-head{min-height:54px!important}.card-body{padding:15px!important}.scroll{max-height:52svh!important}.row{padding:12px!important}}
+
 </style>
 </head>
 <body>
@@ -236,7 +248,7 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
 <div id="login-screen">
     <div class="login-screen-inner"><div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="/assets/fire_jisan_logo.png" alt="FIRE JISAN"></div>
+            <div class="lg-ic"><img src="/assets/fire_jisan_logo.png" alt="MUHITH GLORY"></div>
             <div><div class="lg-title">ADMIN PANEL</div><div class="lg-sub">Master Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
@@ -255,13 +267,13 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="/assets/fire_jisan_logo.png" alt="FIRE JISAN"></div>
-            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">FIRE JISAN • Master Control</div></div>
+            <div class="tb-ic"><img src="/assets/fire_jisan_logo.png" alt="MUHITH GLORY"></div>
+            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">MUHITH GLORY • Master Control</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
     </div>
 
-    <div class="admin-intro"><div><div class="intro-kicker">FIRE JISAN · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    <div class="admin-intro"><div><div class="intro-kicker">MUHITH GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#notices"><i class="fa-solid fa-bullhorn"></i>Notices</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
