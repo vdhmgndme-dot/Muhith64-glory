@@ -325,7 +325,7 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
             <div class="card-body">
                 <div class="info"><i class="fa-solid fa-circle-info"></i><div>Directly add credits to a user's account.</div></div>
                 <div class="field"><label>Username</label><input id="ac-user" type="text" placeholder="username"></div>
-                <div class="field"><label>Amount</label><input id="ac-amt" type="number" value="10"></div>
+                <div class="field"><label>Amount (credits / votes)</label><input id="ac-amt" type="number" min="1" step="1" value="10"></div>
                 <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="addCredits()"><i class="fa-solid fa-coins"></i> Add Credits</button>
                 <div id="ac-msg" class="msg"></div>
             </div>
@@ -526,11 +526,22 @@ async function loadUsers(){
         if(!d.ok || !d.users || !d.users.length){ box.innerHTML = '<div class="empty"><i class="fa-solid fa-users"></i>No users yet</div>'; return; }
         box.innerHTML = d.users.map(u => `
             <div class="row">
-                <div><div class="user-name">${esc(u.username)}</div>
+                <div style="min-width:0;flex:1"><div class="user-name">${esc(u.username)}</div>
                     <div class="user-meta">${(u.guilds||[]).length} groups launched</div></div>
-                <div class="user-cred">${u.credits}</div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+                    <div class="user-cred">${u.credits}</div>
+                    <button class="copy" type="button" onclick="grantUser('${esc(u.username)}')"><i class="fa-solid fa-coins"></i> Grant</button>
+                </div>
             </div>`).join("");
     }catch(e){}
+}
+
+function grantUser(username){
+    const input = document.getElementById("ac-user");
+    input.value = username;
+    document.getElementById("ac-amt").focus();
+    document.getElementById("tools").scrollIntoView({behavior:"smooth", block:"start"});
+    toast("Selected @" + username + ". Enter an amount and grant credits.", "info");
 }
 
 async function loadHistory(){
