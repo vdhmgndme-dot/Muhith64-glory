@@ -740,6 +740,27 @@ button,.ref,.sq-chip,.sq-mini-btn,.btn-act,.nav-btn{min-height:42px;border-radiu
 @media(max-width:600px){.topbar{min-height:60px!important;padding:9px 12px!important;border-radius:0 0 17px 17px!important}.tb-logo{width:38px!important;height:38px!important}.tb-brand{font-size:13px!important}.shell{padding:18px 10px calc(120px + env(safe-area-inset-bottom))!important}.shell:before{font-size:8px;letter-spacing:1.6px;margin:0 2px 11px}.buy-banner{min-height:76px!important;padding:14px!important}.card{padding:15px!important;border-radius:18px!important;margin-bottom:12px!important}.card-head{margin-bottom:14px!important}.card-title{font-size:14px!important}.card-ic{width:36px!important;height:36px!important}.launch-steps{padding:10px 8px!important}.launch-step b{font-size:8px!important}.launch-caption{font-size:10px!important}.field input,.field select{min-height:49px!important}.launch-btn{min-height:54px!important}.guild-card{padding:14px!important}.gc-avatar{width:48px!important;height:48px!important;flex-basis:48px!important}.gc-name{font-size:13px!important}.nav-btn{min-height:48px!important}}
 
 
+/* Final cyber-control-room surface: presentation-only styling. */
+.cyber-grid{}
+html,body{background:#070a0f!important;color:#e8f1f7!important}
+body{background-image:linear-gradient(rgba(73,211,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(73,211,255,.035) 1px,transparent 1px),radial-gradient(circle at 8% 0%,rgba(34,211,238,.14),transparent 28%),radial-gradient(circle at 92% 80%,rgba(139,92,246,.14),transparent 32%),linear-gradient(145deg,#06080c,#0b111a 58%,#080b12)!important;background-size:34px 34px,34px 34px,auto,auto,auto;background-attachment:fixed!important}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:250;background:linear-gradient(180deg,transparent 0%,rgba(83,214,255,.035) 49%,transparent 50%);background-size:100% 9px;opacity:.18;mix-blend-mode:screen}
+.topbar{background:rgba(7,11,17,.82)!important;border-bottom:1px solid rgba(85,214,208,.22)!important;box-shadow:0 12px 36px rgba(0,0,0,.34),0 1px 0 rgba(167,243,208,.05) inset!important;backdrop-filter:blur(20px)!important}
+.tb-logo{background:linear-gradient(145deg,#0d3746,#0f766e 58%,#7c3aed)!important;border:1px solid rgba(103,232,249,.48)!important;box-shadow:0 0 24px rgba(34,211,238,.22),inset 0 1px rgba(255,255,255,.18)!important}
+.tb-brand{letter-spacing:1.1px!important;text-shadow:0 0 18px rgba(103,232,249,.22)!important}.tb-brand span{color:#67e8f9!important}
+.tb-pill{background:rgba(15,28,39,.78)!important;border-color:rgba(103,232,249,.2)!important;color:#dcebf3!important}.tb-pill i{color:#67e8f9!important}.tb-pill .dot{background:#5eead4!important;box-shadow:0 0 10px #5eead4!important}
+.shell{width:min(100% - 28px,900px)!important;max-width:900px!important;padding:25px 0 118px!important;position:relative}
+.shell:before{content:"SECURE OPERATIONS // USER CONSOLE";display:block;margin:0 2px 13px;color:#67e8f9;font:800 9px/1.2 JetBrains Mono,monospace;letter-spacing:2.2px;opacity:.8}
+.buy-banner,.card,.guild-card,.notice-modal,.modal,.tx-row,.squad-bot{background:linear-gradient(145deg,rgba(17,30,42,.9),rgba(8,13,21,.94))!important;border-color:rgba(103,232,249,.18)!important;box-shadow:0 20px 50px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.06),0 0 26px rgba(34,211,238,.035)!important;backdrop-filter:blur(18px)!important}
+.buy-banner{border-radius:18px!important;min-height:82px;position:relative;overflow:hidden}.buy-banner:after{content:"";position:absolute;right:-22px;top:-45px;width:140px;height:140px;border:1px solid rgba(103,232,249,.18);border-radius:50%;box-shadow:0 0 0 12px rgba(103,232,249,.035),0 0 0 24px rgba(139,92,246,.025)}
+.bb-ic,.card-ic{background:linear-gradient(145deg,rgba(34,211,238,.18),rgba(139,92,246,.2))!important;color:#a5f3fc!important;border:1px solid rgba(103,232,249,.18)}.bb-title,.card-title{color:#f1f7fa!important}.bb-sub{color:#98aeba!important}.bb-sub b{color:#67e8f9!important}
+.card{border-radius:20px!important;padding:22px!important}.card-head{border-bottom:1px solid rgba(148,163,184,.1);padding-bottom:15px;margin-bottom:18px!important}.field label{color:#94a3b8!important}.field input,.field select,.cost-line,.gh-r .ref{background:rgba(4,10,17,.78)!important;border-color:rgba(148,163,184,.2)!important;color:#edf7fb!important}.field input:focus,.field select:focus{border-color:#67e8f9!important;box-shadow:0 0 0 3px rgba(103,232,249,.1)!important}
+.launch-steps{background:linear-gradient(90deg,rgba(34,211,238,.08),rgba(139,92,246,.08))!important;border:1px solid rgba(103,232,249,.14)!important}.launch-step.current span{background:linear-gradient(145deg,#22d3ee,#8b5cf6)!important;color:#041017!important;box-shadow:0 0 18px rgba(34,211,238,.3)!important}.launch-step b{color:#dbeafe!important}.launch-caption{color:#9fb4c1!important}.launch-caption i{color:#67e8f9!important}.launch-footer{border-color:rgba(148,163,184,.14)!important}.lf-note{color:#93a8b7!important}.lf-note i{color:#67e8f9!important}.lf-cost{color:#a5f3fc!important;background:rgba(34,211,238,.08)!important;border-color:rgba(103,232,249,.2)!important}
+.launch-btn,.btn-restart,.notice-btn{background:linear-gradient(105deg,#0891b2,#2563eb 55%,#7c3aed)!important;color:#effcff!important;border:1px solid rgba(165,243,252,.3)!important;box-shadow:0 12px 30px rgba(37,99,235,.22),inset 0 1px rgba(255,255,255,.2)!important}.launch-btn:hover:not(:disabled){box-shadow:0 15px 38px rgba(34,211,238,.25)!important}
+.guild-card{background:linear-gradient(145deg,rgba(12,42,57,.92),rgba(10,19,34,.96))!important}.gc-name{color:#a5f3fc!important}.gc-id{color:#8ba8bb!important}.gc-meta b{color:#e0f2fe!important}.gc-stats{border-color:rgba(103,232,249,.16)!important}.gc-stat .l{color:#8ca4b2!important}.gc-stat .v{color:#eef9ff!important}.gc-stat .v.gold{color:#a5f3fc!important}.gc-running{background:rgba(45,212,191,.1)!important;border-color:rgba(94,234,212,.25)!important;color:#99f6e4!important}.btn-stop,.btn-squad{background:rgba(4,12,21,.72)!important;border-color:rgba(103,232,249,.2)!important;color:#a5f3fc!important}.btn-details{background:#dbeafe!important;color:#07111c!important}.btn-delete{background:linear-gradient(100deg,#7f1d1d,#be123c)!important}
+.nav{background:rgba(5,10,17,.9)!important;border-top-color:rgba(103,232,249,.2)!important;box-shadow:0 -16px 40px rgba(0,0,0,.45)!important;backdrop-filter:blur(22px)!important}.nav-btn{color:#718797!important}.nav-btn.active{color:#a5f3fc!important;background:linear-gradient(100deg,rgba(34,211,238,.14),rgba(139,92,246,.16))!important;text-shadow:0 0 14px rgba(103,232,249,.35)!important}.nav-btn.active i{filter:drop-shadow(0 0 8px rgba(103,232,249,.55))!important}
+.toast{background:rgba(8,15,24,.95)!important;border-color:rgba(103,232,249,.2)!important}.toast.success{color:#99f6e4!important}.toast.info{color:#a5f3fc!important}.toast.error{color:#fda4af!important}
+
 /* Mobile scroll fix: allow the document to grow and respond to vertical swipes. */
 html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
 body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
@@ -773,12 +794,12 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
 
     <!-- HOME -->
     <div class="tab-page active" id="page-home">
-        <div class="buy-banner" onclick="openBuyCredits()">
+        <div class="buy-banner" onclick="openBuyCredits()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openBuyCredits()">
             <div class="bb-left">
                 <div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div>
                 <div>
-                    <div class="bb-title">Buy Credits</div>
-                    <div class="bb-sub"><span><b>Basic</b> $1.00</span><span><b>Premium</b> $20.00</span></div>
+                    <div class="bb-title">Redeem Credits</div>
+                    <div class="bb-sub"><span><b>Secure</b> coupon access</span><span><b>1 credit</b> = 1 bot</span></div>
                 </div>
             </div>
             <i class="fa-solid fa-chevron-down bb-arrow"></i>
@@ -861,7 +882,7 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div>
                 <div class="card-title">Redeem Coupon</div></div>
             <div class="field" style="margin-bottom:12px"><label>Coupon Code</label>
-                <input id="coupon-input" type="text" placeholder="JXE-XXXXXXXX" style="text-transform:uppercase"></div>
+                <input id="coupon-input" type="text" placeholder="MG-XXXXXXXX" style="text-transform:uppercase"></div>
             <button class="launch-btn" onclick="redeemCoupon()" style="background:linear-gradient(90deg,#ca8a04,#eab308);color:#000">
                 <i class="fa-solid fa-check"></i> Redeem Code</button>
             <div id="redeem-msg" class="msg"></div>
@@ -935,7 +956,7 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
         <div class="notice-check"><i class="fa-solid fa-check"></i></div>
         <div class="notice-title" id="notice-title">Important Update</div>
         <div class="notice-msg" id="notice-msg"></div>
-        <button class="notice-btn" onclick="contactTelegram()">Chat Now</button>
+        <button class="notice-btn" onclick="closeNotice()">Dismiss Update</button>
     </div>
 </div>
 
@@ -1427,7 +1448,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
     const clanName = cInfo.clan_name || first.clan_name || ("Guild " + cid);
     const region = String(cInfo.region || first.region || "BD").toUpperCase();
     const lv = Number(cInfo.level || 1);
-    const slogan = cInfo.slogan || "JXE Automated Glory Squad";
+    const slogan = cInfo.slogan || "MUHITH GLORY Automated Squad";
     const membersNum = Number(cInfo.member_count || 0);
     const capacity = Number(cInfo.capacity || 55);
     const captainUid = cInfo.captain_uid ? String(cInfo.captain_uid) : "—";
@@ -2024,7 +2045,7 @@ function downloadSquadInfo(){
     const blob=new Blob([String.fromCharCode(65279)+lines.join(String.fromCharCode(13,10))],{type:"text/plain;charset=utf-8"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     const safeId=currentSquadExport.clanId.replace(/[^a-z0-9_-]/gi,"_");
-    link.href=url;link.download="JXE-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
+    link.href=url;link.download="MUHITH-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
     toast("Squad info file downloaded","success");
 }
@@ -2234,16 +2255,13 @@ document.addEventListener("click", e => {
     }
 });
 
-// Buy Credits → Telegram
+// Open the in-panel credit redemption flow
 function openBuyCredits(){
-    window.open("https://t.me/Itz_Jahid_X", "_blank");
+    const tab = document.querySelector('[data-tab="coupons"]');
+    if(tab) switchTab("coupons", tab);
 }
 
 // Notice system
-function contactTelegram(){
-    window.open("https://t.me/Itz_Jahid_X", "_blank");
-    closeNotice();
-}
 function closeNotice(){
     const t = document.getElementById("notice-title").innerText;
     dismissedNotices.add(t);
