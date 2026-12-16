@@ -314,6 +314,13 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#notices"><i class="fa-solid fa-bullhorn"></i>Notices</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
     <!-- Stats strip -->
+    <div class="stat-strip" id="runtime-overview" style="margin-top:12px">
+        <div class="stat-box"><div class="lbl">Running Bots (machine-wide)</div><div class="val" id="gr-admin-running">0</div></div>
+        <div class="stat-box"><div class="lbl">Queue / Line</div><div class="val" id="gr-admin-queued">0</div></div>
+        <div class="stat-box"><div class="lbl">Active Visitors</div><div class="val" id="gr-admin-visitors">0</div></div>
+        <div class="stat-box"><div class="lbl">Admin Panels</div><div class="val" id="gr-admin-panels">1</div></div>
+    </div>
+
     <div class="stat-strip" id="overview">
         <div class="stat-box"><div class="lbl">Total Users</div><div class="val" id="st-users">0</div></div>
         <div class="stat-box"><div class="lbl">Total Credits (remaining)</div><div class="val" id="st-credits">0</div></div>
@@ -478,8 +485,20 @@ function showAdminContent(){
     setInterval(refreshAll, 8000);
 }
 
+async function loadGlobalMetrics(){
+    try{
+        const r = await fetch("/api/global/metrics", {cache:"no-store"});
+        const d = await r.json();
+        if(!d.ok) return;
+        document.getElementById("gr-admin-running").innerText = String(d.running_bots ?? 0);
+        document.getElementById("gr-admin-queued").innerText = String(d.queued_accounts ?? 0);
+        document.getElementById("gr-admin-visitors").innerText = String(d.active_visitors ?? 0);
+        document.getElementById("gr-admin-panels").innerText = String(d.admin_panels ?? 1);
+    }catch(e){}
+}
+
 async function refreshAll(){
-    loadStats(); loadSystemMetrics(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
+    loadStats(); loadSystemMetrics(); loadGlobalMetrics(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
 }
 
 async function checkSession(){

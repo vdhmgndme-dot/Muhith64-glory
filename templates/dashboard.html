@@ -769,6 +769,13 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
 .shell{height:auto!important;min-height:0!important;overflow:visible!important}
 @media(max-width:760px){html,body{overflow-y:auto!important} .shell{padding-bottom:calc(42px + env(safe-area-inset-bottom))!important}}
 
+
+/* Live machine-wide runtime metrics */
+.global-runtime{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:12px;border:1px solid rgba(85,214,208,.2);border-radius:18px;background:linear-gradient(145deg,rgba(8,27,35,.82),rgba(8,13,22,.92));box-shadow:0 14px 32px rgba(0,0,0,.2)}
+.global-runtime .gr-item{min-width:0;padding:8px 9px;border-left:1px solid rgba(85,214,208,.16)}
+.global-runtime .gr-item:first-child{border-left:0}.global-runtime .gr-label{font:800 9px 'JetBrains Mono',monospace;color:#8ddedb;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.global-runtime .gr-value{display:block;margin-top:4px;color:#eaffff;font-size:20px;font-weight:900;line-height:1}.global-runtime .gr-sub{display:block;margin-top:4px;color:#8aa9b0;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.global-runtime{grid-template-columns:repeat(2,1fr);gap:5px;padding:9px}.global-runtime .gr-item{border-left:0;padding:8px 7px}.global-runtime .gr-value{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -796,6 +803,13 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
 
     <!-- HOME -->
     <div class="tab-page active" id="page-home">
+        <section class="global-runtime" aria-label="Live machine-wide runtime status">
+            <div class="gr-item"><span class="gr-label"><i class="fa-solid fa-bolt"></i> Running bots</span><strong class="gr-value" id="gr-running">—</strong><span class="gr-sub" id="gr-running-sub">machine-wide</span></div>
+            <div class="gr-item"><span class="gr-label"><i class="fa-solid fa-list-ol"></i> Queue / line</span><strong class="gr-value" id="gr-queued">—</strong><span class="gr-sub">waiting accounts</span></div>
+            <div class="gr-item"><span class="gr-label"><i class="fa-solid fa-signal"></i> Active visitors</span><strong class="gr-value" id="gr-visitors">—</strong><span class="gr-sub">last 90 seconds</span></div>
+            <div class="gr-item"><span class="gr-label"><i class="fa-solid fa-chart-line"></i> Active votes</span><strong class="gr-value" id="gr-votes">—</strong><span class="gr-sub">current matches</span></div>
+        </section>
+
         <div class="buy-banner" onclick="openBuyCredits()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openBuyCredits()">
             <div class="bb-left">
                 <div class="bb-ic"><i class="fa-solid fa-cart-shopping"></i></div>
@@ -1056,6 +1070,19 @@ function switchTab(name, btn){
     if(pg) pg.classList.add("active");
     if(name === "history") loadHistory();
     if(name === "account") loadMe();
+}
+
+async function loadGlobalMetrics(){
+    try{
+        const r = await fetch("/api/global/metrics", {cache:"no-store"});
+        const d = await r.json();
+        if(!d.ok) return;
+        document.getElementById("gr-running").innerText = String(d.running_bots ?? 0);
+        document.getElementById("gr-running-sub").innerText = `${d.total_accounts ?? 0} total accounts`;
+        document.getElementById("gr-queued").innerText = String(d.queued_accounts ?? 0);
+        document.getElementById("gr-visitors").innerText = String(d.active_visitors ?? 0);
+        document.getElementById("gr-votes").innerText = String(d.running_votes ?? 0);
+    }catch(e){}
 }
 
 async function loadMe(){
@@ -2287,7 +2314,7 @@ async function checkNotices(){
     }catch(e){}
 }
 
-function manualRefresh(){ loadBots(); loadMe(); toast("Refreshed", "info"); }
+function manualRefresh(){ loadBots(); loadMe(); loadGlobalMetrics(); toast("Refreshed", "info"); }
 
 async function logout(){
     await fetch("/api/auth/logout", {method:"POST"});
@@ -2310,6 +2337,10 @@ window.addEventListener("touchmove", () => { _touchScrollUntil = Date.now() + 90
 window.addEventListener("scroll", () => { if(window.innerWidth <= 768) _touchScrollUntil = Date.now() + 700; }, {passive: true});
 
 setInterval(()=>{
+    if(document.visibilityState === "visible") loadGlobalMetrics();
+}, 8000);
+
+setInterval(()=>{
     if(document.visibilityState !== "visible") return;
     if(Date.now() < _touchScrollUntil) return;
     if(window.innerWidth <= 768 && document.querySelector(".modal-bg.active,.jxe-pop-bg.active,.notice-modal-bg.active")) return;
@@ -2324,7 +2355,7 @@ document.addEventListener("visibilitychange", ()=>{
     if(document.visibilityState === "visible") loadBots();
 });
 
-loadMe().then(()=>{ loadBots(); checkNotices(); });
+loadMe().then(()=>{ loadBots(); loadGlobalMetrics(); checkNotices(); });
 </script>
 </body>
 </html>
