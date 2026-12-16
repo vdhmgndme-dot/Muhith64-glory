@@ -230,6 +230,16 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
   .card-body{padding:12px}.login-card{padding:26px 20px}
 }
 
+/* Safe diagnostics console: UI-only command palette, never a raw server shell. */
+.diag-console{grid-column:1/-1}
+.diag-console .card-body{padding:14px 16px 16px}
+.diag-screen{min-height:150px;max-height:230px;overflow:auto;padding:13px 14px;border:1px solid rgba(103,232,249,.18);border-radius:12px;background:#050a0e;color:#9ff7d2;font:11px/1.65 'JetBrains Mono',monospace;box-shadow:inset 0 0 24px rgba(34,211,238,.035)}
+.diag-line{white-space:pre-wrap;word-break:break-word}.diag-line.cmd{color:#a5f3fc}.diag-line.ok{color:#b7f7cf}.diag-line.warn{color:#f8d58a}
+.diag-entry{display:flex;gap:8px;margin-top:10px}.diag-entry input{flex:1;min-width:0;font-family:'JetBrains Mono',monospace!important}.diag-entry button{min-width:92px}
+.diag-hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.diag-hint{padding:5px 8px;border:1px solid rgba(103,232,249,.16);border-radius:7px;background:rgba(34,211,238,.05);color:#9fb7c4;font:10px 'JetBrains Mono',monospace;cursor:pointer}.diag-hint:hover{color:#a5f3fc;border-color:rgba(103,232,249,.4)}
+.tb-ic,.lg-ic{background:linear-gradient(145deg,#063d2c,#0b8f62 58%,#42e6a1)!important;color:#caffea!important;border-color:rgba(126,255,201,.5)!important;box-shadow:0 0 26px rgba(52,211,153,.24),inset 0 1px rgba(255,255,255,.2)!important}
+.user-cred,.stat-box .val{color:#9ff7d2!important}
+
 /* MUHITH GLORY UI refresh: presentation-only overrides. API and action handlers remain unchanged. */
 :root{--mg-bg:#090b10;--mg-surface:#111620;--mg-surface-2:#171d29;--mg-line:rgba(148,163,184,.16);--mg-text:#f4f7fb;--mg-muted:#94a3b8;--mg-cyan:#55d6d0;--mg-violet:#9b8cff}
 html,body{background:radial-gradient(circle at 8% 0%,rgba(85,214,208,.11),transparent 32%),radial-gradient(circle at 92% 12%,rgba(155,140,255,.13),transparent 35%),linear-gradient(145deg,#080a0f,#101620 55%,#080a0f)!important;color:var(--mg-text)}
@@ -335,6 +345,16 @@ body{display:block!important;touch-action:pan-y!important;-webkit-overflow-scrol
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-list"></i></div><div class="card-title">Active Notices</div></div>
             <div class="scroll" id="notices-box" style="max-height:220px"><div class="empty"><i class="fa-solid fa-bullhorn"></i>No notices</div></div>
         </div>
+
+        <div class="card diag-console">
+            <div class="card-head"><div class="card-ic"><i class="fa-solid fa-terminal"></i></div><div class="card-title">Safe Diagnostics Console</div></div>
+            <div class="card-body">
+                <div class="info"><i class="fa-solid fa-shield-halved"></i><div>Allowlisted admin diagnostics only. This console never runs raw server or shell commands.</div></div>
+                <div class="diag-screen" id="diag-screen" aria-live="polite"><div class="diag-line ok">MUHITH GLORY diagnostics online.</div><div class="diag-line warn">Type <b>help</b> to view safe commands.</div></div>
+                <div class="diag-entry"><input id="diag-command" type="text" autocomplete="off" spellcheck="false" placeholder="help"><button class="btn btn-gold" type="button" onclick="runDiagnosticsCommand()"><i class="fa-solid fa-play"></i> Run</button></div>
+                <div class="diag-hints"><button class="diag-hint" type="button" onclick="setDiagCommand('help')">help</button><button class="diag-hint" type="button" onclick="setDiagCommand('stats')">stats</button><button class="diag-hint" type="button" onclick="setDiagCommand('users')">users</button><button class="diag-hint" type="button" onclick="setDiagCommand('history')">history</button><button class="diag-hint" type="button" onclick="setDiagCommand('refresh')">refresh</button></div>
+            </div>
+        </div>
     </div>
 
     <div class="card section-card" id="coupons">
@@ -365,6 +385,61 @@ function toast(msg, type="info"){
     w.appendChild(t);
     setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.remove(),300)},3000);
 }
+
+const SAFE_DIAGNOSTIC_COMMANDS = ["help", "stats", "users", "notices", "history", "refresh", "clear"];
+function diagPrint(text, kind="ok"){
+    const screen = document.getElementById("diag-screen");
+    if(!screen) return;
+    const line = document.createElement("div");
+    line.className = "diag-line " + kind;
+    line.textContent = text;
+    screen.appendChild(line);
+    screen.scrollTop = screen.scrollHeight;
+}
+function setDiagCommand(command){
+    const input = document.getElementById("diag-command");
+    input.value = command;
+    input.focus();
+}
+async function runDiagnosticsCommand(){
+    const input = document.getElementById("diag-command");
+    const command = input.value.trim().toLowerCase().split(/\s+/)[0] || "help";
+    input.value = "";
+    diagPrint("> " + command, "cmd");
+    if(!SAFE_DIAGNOSTIC_COMMANDS.includes(command)){
+        diagPrint("Blocked: only allowlisted diagnostics are available. Use help.", "warn");
+        return;
+    }
+    if(command === "clear"){
+        document.getElementById("diag-screen").innerHTML = "";
+        diagPrint("Console cleared.");
+        return;
+    }
+    if(command === "help"){
+        diagPrint("Available: help  stats  users  notices  history  refresh  clear");
+        diagPrint("Read-only diagnostics; no raw shell or server command execution.");
+        return;
+    }
+    if(command === "refresh"){
+        await refreshAll();
+        diagPrint("All admin data refreshed.");
+        return;
+    }
+    const endpoints = {stats:"/api/admin/stats", users:"/api/admin/users", notices:"/api/admin/notices", history:"/api/admin/history"};
+    try{
+        const response = await fetch(endpoints[command]);
+        const data = await response.json();
+        if(!data.ok){ diagPrint("Request rejected or session expired.", "warn"); return; }
+        if(command === "stats") diagPrint(`Users: ${data.total_users} | Credits: ${data.total_credits} | Coupons: ${data.total_coupons}`);
+        else if(command === "users") diagPrint(`Loaded ${Array.isArray(data.users) ? data.users.length : 0} user records.`);
+        else if(command === "notices") diagPrint(`Active notices: ${Array.isArray(data.notices) ? data.notices.length : 0}.`);
+        else if(command === "history") diagPrint(`Launch history rows: ${Array.isArray(data.history) ? data.history.length : 0}.`);
+    }catch(e){ diagPrint("Diagnostics request failed: network error.", "warn"); }
+}
+document.addEventListener("DOMContentLoaded", ()=>{
+    const input = document.getElementById("diag-command");
+    if(input) input.addEventListener("keydown", e=>{if(e.key === "Enter") runDiagnosticsCommand();});
+});
 
 async function submitPw(e){
     e.preventDefault();
